@@ -1,5 +1,5 @@
 import { courses } from './config.js';
-import { el } from './dom.js';
+import { el, openInNewTab } from './dom.js';
 import { fetchFileList, fetchText, pageUrl } from './github.js';
 import { linkedPaths } from './readme.js';
 
@@ -52,7 +52,7 @@ function report(title, paths, course) {
     el(
       'ul',
       {},
-      ...paths.map((path) => el('li', {}, el('a', { href: pageUrl(course, path) }, path))),
+      ...paths.map((path) => el('li', {}, openInNewTab(el('a', { href: pageUrl(course, path) }, path)))),
     ),
   ];
 }

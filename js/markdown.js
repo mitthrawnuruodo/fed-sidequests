@@ -1,6 +1,7 @@
 import { marked } from '../vendor/marked.js';
 import DOMPurify from '../vendor/purify.js';
 import hljs from '../vendor/highlight.js';
+import { openInNewTab } from './dom.js';
 import { articleUrl, pageUrl, rawUrl, resolveLink } from './github.js';
 
 const alertTitles = {
@@ -53,9 +54,13 @@ function fixLinks(root, course, path) {
     const href = link.getAttribute('href');
     if (href.startsWith('#')) continue;
     const target = resolveLink(course, path, href);
-    if (target.kind === 'article') link.href = articleUrl(course, target.path, target.hash);
-    else if (target.kind === 'file') link.href = pageUrl(course, target.path);
-    else link.href = target.href;
+    if (target.kind === 'article') {
+      link.href = articleUrl(course, target.path, target.hash);
+      continue;
+    }
+    link.href = target.kind === 'file' ? pageUrl(course, target.path) : target.href;
+    // Leaves out mailto: links, which open the mail program instead.
+    if (link.protocol.startsWith('http')) openInNewTab(link);
   }
 }
 

@@ -1,5 +1,5 @@
 import { courses } from './config.js';
-import { el } from './dom.js';
+import { el, openInNewTab } from './dom.js';
 import { articleUrl, pageUrl } from './github.js';
 import { renderInline } from './markdown.js';
 import { loadCourse } from './readme.js';
@@ -49,7 +49,7 @@ async function showCourse(course) {
     console.error(error);
     message.replaceChildren(
       'Could not fetch this list. Reload the page to try again, or ',
-      el('a', { href: pageUrl(course, 'README.md') }, 'read it on GitHub'),
+      openInNewTab(el('a', { href: pageUrl(course, 'README.md') }, 'read it on GitHub')),
       '.',
     );
   }
@@ -71,14 +71,13 @@ function renderGroup(course, group) {
 }
 
 function renderEntry(course, article) {
-  const linkTo = (target) =>
-    el(
-      'a',
-      {
-        href: target.kind === 'article' ? articleUrl(course, target.path, target.hash) : target.href,
-      },
-      target.title,
-    );
+  const linkTo = (target) => {
+    if (target.kind === 'article') {
+      return el('a', { href: articleUrl(course, target.path, target.hash) }, target.title);
+    }
+    const href = target.kind === 'file' ? pageUrl(course, target.path) : target.href;
+    return openInNewTab(el('a', { href }, target.title));
+  };
 
   const title = el('p', { className: 'entry-title' }, linkTo(article));
   if (article.kind === 'external') {

@@ -8,3 +8,10 @@ export function el(tag, properties = {}, ...children) {
   return element;
 }
 
+/** For links that leave the site. The title tells people, and screen readers, what will happen. */
+export function openInNewTab(link) {
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.title = 'Opens in a new tab';
+  return link;
+}

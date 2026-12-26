@@ -1,5 +1,5 @@
 import { findCourse } from './config.js';
-import { el } from './dom.js';
+import { el, openInNewTab } from './dom.js';
 import { articleUrl, fetchText, pageUrl } from './github.js';
 import { renderArticle } from './markdown.js';
 import { loadCourse } from './readme.js';
@@ -21,6 +21,7 @@ if (!course || !/\.md$/i.test(path)) {
 
   const source = document.querySelector('#source');
   source.href = pageUrl(course, path);
+  openInNewTab(source);
   source.hidden = false;
 
   try {

@@ -18,6 +18,7 @@ A static site that lists and shows Lasse's optional articles for Noroff front-en
 - Course order is Portfolio 1, JavaScript 1, JavaScript 2, Portfolio 2, set by the order in `js/config.js`.
 - Portfolio 1 and 2 are separate courses sharing one repository. `skip` in the config leaves out the other course's heading. Anything else in that README shows in both.
 - Pages are ordinary page loads, such as `article.html?course=js1&path=Module-4/events.md`. There is no client-side router, so `#heading` links work as usual.
+- Links that leave the site open in a new tab, through `openInNewTab()` in `js/dom.js`. Links between articles stay in the same tab.
 
 ## Take care with
 
@@ -31,7 +32,7 @@ A static site that lists and shows Lasse's optional articles for Noroff front-en
 ## Status
 
 - Tested in Chrome with local copies of the repositories: every listed article opens, and links between them work.
-- Not yet tested: `check.html` against the live GitHub API, and the deployed site on Vercel.
+- Live at https://fed-sidequests.vercel.app, deployed from this repository. The lists, articles from each course and `check.html` were checked there on 26 December 2026.
 - There are no automated tests in this repository.
 
 ## Undecided - ask Lasse first
