@@ -25,52 +25,57 @@
 }
 
 /*
- * Colours: one field per course, everything else stays plain.
- * Based on the Pantone palette "A Place in Space", with values sampled from a screenshot.
+ * Colours from the Noroff Design System, https://design.noroff.digital
  *
- * --field     background for the course
- * --on-field  text on that background; dark in light mode and light in dark mode,
- *             unless the course sets its own
- * --tint      how much of the field to mix into the pale front page background in light mode
+ * --raised    background for note boxes
+ * --field     background for the course, the same in light and dark mode
+ * --on-field  text on that background
+ *
+ * The design system has no colours for code. Keywords use its accent reds; the green,
+ * amber and blue are our own additions, so that the parts of the code can be told apart.
  */
 :root {
   color-scheme: light dark;
-  --page: light-dark(#ffffff, #10182b);
-  --ink: light-dark(#14213d, #eaf0fb);
-  --quiet: light-dark(#4d5a75, #a9b6d0);
-  --line: light-dark(#d5dbe7, #2e3b58);
-  --code: light-dark(#f0f3f9, #1a2540);
-  --link: light-dark(#314b77, #a9c4f5);
-  --field: light-dark(#dfe5f0, #26334f);
-  --on-field: light-dark(#14213d, #ffffff);
-  --tint: 22%;
+  --page: light-dark(#fafaf8, #1c1c1a);
+  --ink: light-dark(#1a1a19, #f4f4f2);
+  --quiet: light-dark(#5c5c5b, #8f8e8d);
+  --line: light-dark(#dbdbd9, #40403e);
+  --code: light-dark(#f4f4f2, #252523);
+  --raised: light-dark(#ffffff, #2e2e2c);
+  /* The primary red is just too light for small text, so links use the accents. */
+  --link: light-dark(#aa0d04, #ffaba6);
+  --warning: light-dark(#e12b21, #ffaba6);
+  --field: light-dark(#dbdbd9, #2e2e2c);
+  --on-field: var(--ink);
 
-  --code-keyword: light-dark(#8b5285, #d3a6ea);
-  --code-string: light-dark(#1d666c, #96ccd0);
-  --code-number: light-dark(#b62e4f, #f393a7);
-  --code-title: light-dark(#2a62b8, #a9c4f5);
+  --code-keyword: light-dark(#aa0d04, #ffaba6);
+  --code-string: light-dark(#2c6a3c, #a3cf9f);
+  --code-number: light-dark(#855000, #e8b86a);
+  --code-title: light-dark(#2a5a9c, #a3c3ee);
 
   --display: 'Familjen Grotesk', system-ui, sans-serif;
   --text: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
   --mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
   --gutter: clamp(1.25rem, 5vw, 5rem);
 }
-/* Moonlite Mauve, Striking Purple */
+/* Accent light. The only field that needs dark text. */
 [data-course='por1'] {
-  --field: light-dark(#c892ad, #8b5285);
+  --field: #ffaba6;
+  --on-field: #1a1a19;
 }
-/* Cosmic Sky, Galaxy Blue */
+/* Primary red */
 [data-course='js1'] {
-  --field: light-dark(#aaabc2, #314b77);
+  --field: #e12b21;
+  --on-field: #ffffff;
 }
-/* Aqua Splash, and a darker shade of it */
+/* Accent dark */
 [data-course='js2'] {
-  --field: light-dark(#96ccd0, #1f5a62);
+  --field: #aa0d04;
+  --on-field: #ffffff;
 }
-/* Moonscape in both modes, so it always needs white text */
+/* Secondary charcoal */
 [data-course='por2'] {
-  --field: #706168;
-  --tint: 12%;
+  --field: #40403e;
   --on-field: #ffffff;
 }
 
@@ -292,10 +297,8 @@ article:focus {
 
 .course {
   padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter);
-  /* In light mode, a pale tint below a strip of the full colour. In dark mode, all one colour. */
+  /* A strip of the course colour above a plain list, so the reds do not take over. */
   border-top: 0.75rem solid var(--field);
-  background: light-dark(color-mix(in oklab, var(--field) var(--tint), var(--page)), var(--field));
-  color: light-dark(var(--ink), var(--on-field));
 }
 .course-head {
   display: flex;
@@ -502,12 +505,11 @@ article:focus {
   margin-bottom: 0;
 }
 .alert {
-  border: 0;
-  background: color-mix(in oklab, var(--field) 35%, var(--page));
+  background: var(--raised);
 }
 .alert[data-kind='warning'],
 .alert[data-kind='caution'] {
-  border: 3px solid light-dark(#b62e4f, #f393a7);
+  border: 3px solid var(--warning);
 }
 .alert-title {
   margin-bottom: 0.25rem;

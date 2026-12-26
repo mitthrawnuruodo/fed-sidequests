@@ -42,7 +42,8 @@ A small site, static apart from one function, that lists and shows Lasse's optio
 - The aim is WCAG 2.2 AA. Keep the skip links, the `role="status"` messages and visible focus. A focus ring in `currentColor` disappears where the text has the same colour as the background around it.
 - `js/markdown.js` removes background and text colours written into articles, since they suit one theme only. It also makes code and tables a Tab stop only while they scroll sideways.
 - Check that nothing scrolls sideways at 320 pixels wide, apart from code and tables.
-- The colours are muted on purpose, based on the Pantone palette "A Place in Space". Each course has a `--field` in `css/style.css`. A field that is dark in light mode also needs its own `--on-field` text colour. Keep text contrast at 4.5:1 or more.
+- The colours come from the Noroff Design System (https://design.noroff.digital). The site does not use the Noroff logo. The green, amber and blue in code are our own additions, since the system has no colours for code. Each course has a `--field` and an `--on-field` text colour in `css/style.css`, the same in light and dark mode. Keep text contrast at 4.5:1 or more: the primary red `#e12b21` is too light for small text on the page background, so links use the darker red.
+- `favicon.svg` and the pictures in `cards/` repeat the course colours. Update them when a course colour changes.
 - Code colouring matters. After changing colours, check JS, TS, HTML and CSS snippets in both light and dark mode.
 - Only `check.html` uses api.github.com, which allows 60 calls an hour per IP address without a login. Keep the student pages off that API.
 
