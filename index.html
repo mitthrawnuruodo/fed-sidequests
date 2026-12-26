@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Extra lessons</title>
+    <meta name="description" content="Optional extra lessons for front-end students at Noroff: JavaScript 1, JavaScript 2 and Portfolio." />
+    <link rel="icon" href="favicon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/index.js"></script>
+  </head>
+  <body class="home">
+    <header class="intro">
+      <h1>Extra lessons</h1>
+      <p>
+        Optional reading for JavaScript and Portfolio students at Noroff. The same ground as your
+        regular lessons, by a different road.
+      </p>
+      <form role="search">
+        <label for="search">Find a lesson</label>
+        <input id="search" type="search" autocomplete="off" disabled />
+        <p id="search-status" role="status"></p>
+      </form>
+    </header>
+    <nav id="course-nav" aria-label="Courses"></nav>
+    <main id="courses"></main>
+    <noscript><p>This page needs JavaScript to fetch the lessons. Fitting, really.</p></noscript>
+  </body>
+</html>

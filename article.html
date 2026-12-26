@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Extra lessons</title>
+    <meta name="description" content="An optional extra lesson for front-end students at Noroff." />
+    <link rel="icon" href="favicon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/article.js"></script>
+  </head>
+  <body class="reading">
+    <header class="band">
+      <a id="back" href="index.html">All lessons</a>
+      <h1 id="title">Fetching the article ...</h1>
+    </header>
+    <div class="layout">
+      <nav id="contents" aria-label="On this page" hidden>
+        <details>
+          <summary>On this page</summary>
+          <ol></ol>
+        </details>
+      </nav>
+      <main>
+        <article id="article" class="prose"></article>
+        <nav id="neighbours" aria-label="More lessons" hidden></nav>
+        <p class="source"><a id="source" hidden>View this article on GitHub</a></p>
+      </main>
+    </div>
+  </body>
+</html>
