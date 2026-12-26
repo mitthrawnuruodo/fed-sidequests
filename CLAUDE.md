@@ -41,7 +41,7 @@ A small site, static apart from one function, that lists and shows Lasse's optio
 
 - Tested in Chrome with local copies of the repositories: every listed article opens, and links between them work.
 - Live at https://fed-sidequests.vercel.app, deployed from this repository. The lists, articles from each course and `check.html` were checked there on 26 December 2026.
-- The short addresses, `api/lesson.js` and the sharing cards were tested locally with a stand-in for Vercel, but not on Vercel yet.
+- The short addresses, old links and the tags for the sharing cards were checked on the live site on 26 December 2026. How the cards look in Messages, Discord, Teams and Facebook has not been checked.
 - There are no automated tests in this repository.
 
 ## Undecided - ask Lasse first

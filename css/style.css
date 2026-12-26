@@ -31,6 +31,7 @@
  * --field     background for the course
  * --on-field  text on that background; dark in light mode and light in dark mode,
  *             unless the course sets its own
+ * --tint      how much of the field to mix into the pale front page background in light mode
  */
 :root {
   color-scheme: light dark;
@@ -42,6 +43,7 @@
   --link: light-dark(#314b77, #a9c4f5);
   --field: light-dark(#dfe5f0, #26334f);
   --on-field: light-dark(#14213d, #ffffff);
+  --tint: 22%;
 
   --code-keyword: light-dark(#8b5285, #d3a6ea);
   --code-string: light-dark(#1d666c, #96ccd0);
@@ -68,6 +70,7 @@
 /* Moonscape in both modes, so it always needs white text */
 [data-course='por2'] {
   --field: #706168;
+  --tint: 12%;
   --on-field: #ffffff;
 }
 
@@ -249,8 +252,10 @@ a:hover {
 
 .course {
   padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter);
-  background: var(--field);
-  color: var(--on-field);
+  /* In light mode, a pale tint below a strip of the full colour. In dark mode, all one colour. */
+  border-top: 0.75rem solid var(--field);
+  background: light-dark(color-mix(in oklab, var(--field) var(--tint), var(--page)), var(--field));
+  color: light-dark(var(--ink), var(--on-field));
 }
 .course-head {
   display: flex;
