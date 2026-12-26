@@ -10,6 +10,8 @@ const course = findCourse(courseId);
 
 const heading = document.querySelector('#title');
 const body = document.querySelector('#article');
+// Read out by screen readers, since the page is empty when it first opens.
+const status = document.querySelector('#load-status');
 
 if (!course || !/\.md$/i.test(path)) {
   showError('This link is incomplete, so there is no article to show.');
@@ -50,6 +52,7 @@ function showArticle(markdown) {
   first?.remove();
 
   body.replaceChildren(content);
+  status.textContent = 'The lesson has loaded.';
   buildContents();
   goToHash();
   window.addEventListener('hashchange', goToHash);
@@ -101,4 +104,5 @@ async function showNeighbours() {
 function showError(message) {
   heading.textContent = 'Nothing to show here';
   body.replaceChildren(el('p', {}, message));
+  status.textContent = message;
 }

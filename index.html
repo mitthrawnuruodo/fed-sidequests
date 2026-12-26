@@ -21,10 +21,11 @@
     <script type="module" src="js/index.js"></script>
   </head>
   <body class="home">
+    <a class="skip" href="#courses">Skip to the lessons</a>
     <header class="intro">
       <div class="tools">
         <button id="share" type="button" hidden>Share</button>
-        <span id="share-status" role="status"></span>
+        <span id="share-status" class="visually-hidden" role="status"></span>
         <fieldset class="theme">
           <legend>Colours</legend>
           <label><input type="radio" name="theme" value="auto" autocomplete="off" checked /><span>Auto</span></label>
@@ -44,7 +45,7 @@
       </form>
     </header>
     <nav id="course-nav" aria-label="Courses"></nav>
-    <main id="courses"></main>
+    <main id="courses" tabindex="-1"></main>
     <noscript><p>This page needs JavaScript to fetch the lessons. Fitting, really.</p></noscript>
   </body>
 </html>

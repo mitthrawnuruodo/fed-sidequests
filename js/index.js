@@ -24,7 +24,7 @@ for (const course of courses) {
         el('h2', {}, course.label),
         el('a', { href: articleUrl(course, 'README.md') }, 'About these lessons'),
       ),
-      el('p', { className: 'message' }, 'Fetching the list from GitHub ...'),
+      el('p', { className: 'message', role: 'status' }, 'Fetching the list from GitHub ...'),
     ),
   );
 }

@@ -33,6 +33,9 @@ A small site, static apart from one function, that lists and shows Lasse's optio
 - `rawUrl()` in `js/github.js` refuses paths that leave the course repository. Keep that check, or a crafted link could show someone else's file on this site.
 - All Markdown goes through DOMPurify in `js/markdown.js` before it reaches the page.
 - `slugify()` follows GitHub's heading rules, so the same links work on GitHub and here.
+- The aim is WCAG 2.2 AA. Keep the skip links, the `role="status"` messages and visible focus. A focus ring in `currentColor` disappears where the text has the same colour as the background around it.
+- `js/markdown.js` removes background and text colours written into articles, since they suit one theme only. It also makes code and tables a Tab stop only while they scroll sideways.
+- Check that nothing scrolls sideways at 320 pixels wide, apart from code and tables.
 - The colours are muted on purpose, based on the Pantone palette "A Place in Space". Each course has a `--field` in `css/style.css`. A field that is dark in light mode also needs its own `--on-field` text colour. Keep text contrast at 4.5:1 or more.
 - Code colouring matters. After changing colours, check JS, TS, HTML and CSS snippets in both light and dark mode.
 - Only `check.html` uses api.github.com, which allows 60 calls an hour per IP address without a login. Keep the student pages off that API.
@@ -42,9 +45,11 @@ A small site, static apart from one function, that lists and shows Lasse's optio
 - Tested in Chrome with local copies of the repositories: every listed article opens, and links between them work.
 - Live at https://fed-sidequests.vercel.app, deployed from this repository. The lists, articles from each course and `check.html` were checked there on 26 December 2026.
 - The short addresses, old links and the tags for the sharing cards were checked on the live site on 26 December 2026. How the cards look in Messages, Discord, Teams and Facebook has not been checked.
+- Accessibility was tested on 26 December 2026 with our own browser scripts, not with a screen reader or in Windows high contrast. Known gap in the articles: `postman-node.png` and `node-express.png` in `fed2-js2-shorts` have no description.
 - There are no automated tests in this repository.
 
 ## Undecided - ask Lasse first
 
 - Code blocks have no copy button, because the JavaScript 1 README asks students to type the code. Lasse has not confirmed this choice.
+- Links that open in a new tab say so only in a tooltip, which touch users never see. A visible note is a design choice.
 - Search covers titles, summaries and lesson numbers, not article text.

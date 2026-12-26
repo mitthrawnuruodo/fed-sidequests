@@ -23,6 +23,7 @@ export const slugify = (text) =>
 /** A whole Markdown file as a document fragment, ready to put on the page. */
 export function renderArticle(course, path, markdown) {
   const fragment = DOMPurify.sanitize(marked.parse(markdown), { RETURN_DOM_FRAGMENT: true });
+  removeColours(fragment);
   addHeadingIds(fragment);
   fixLinks(fragment, course, path);
   fixImages(fragment, course, path);
@@ -37,6 +38,16 @@ export function renderInline(course, path, markdown) {
   const fragment = DOMPurify.sanitize(marked.parseInline(markdown), { RETURN_DOM_FRAGMENT: true });
   fixLinks(fragment, course, path);
   return fragment;
+}
+
+/** Colours written into an article suit one theme only, and can be unreadable in the other. */
+function removeColours(root) {
+  for (const element of root.querySelectorAll('[style], [color], [bgcolor]')) {
+    element.style.removeProperty('background');
+    element.style.removeProperty('color');
+    element.removeAttribute('color');
+    element.removeAttribute('bgcolor');
+  }
 }
 
 function addHeadingIds(root) {
@@ -100,8 +111,7 @@ function highlightCode(root) {
     if (language && language !== 'text' && hljs.getLanguage(language)) {
       code.innerHTML = hljs.highlight(code.textContent, { language }).value;
     }
-    // Lets keyboard users scroll wide code sideways.
-    code.parentElement.tabIndex = 0;
+    scrollable(code.parentElement, 'Code');
   }
 }
 
@@ -109,8 +119,24 @@ function wrapTables(root) {
   for (const table of root.querySelectorAll('table')) {
     const wrapper = document.createElement('div');
     wrapper.className = 'table-scroll';
-    wrapper.tabIndex = 0;
     table.replaceWith(wrapper);
     wrapper.append(table);
+    scrollable(wrapper, 'Table');
   }
+}
+
+/** Lets keyboard users scroll a wide box sideways. A box that fits is not a stop for Tab. */
+function scrollable(box, label) {
+  const update = () => {
+    if (box.scrollWidth > box.clientWidth + 1) {
+      box.tabIndex = 0;
+      box.setAttribute('role', 'group');
+      box.setAttribute('aria-label', `${label}, scrolls sideways`);
+    } else {
+      for (const name of ['tabindex', 'role', 'aria-label']) box.removeAttribute(name);
+    }
+  };
+  new ResizeObserver(update).observe(box);
+  // The text gets wider when the code font arrives, but the box itself does not.
+  document.fonts.addEventListener('loadingdone', update);
 }

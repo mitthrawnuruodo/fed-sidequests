@@ -96,6 +96,7 @@ body {
   background: var(--page);
   color: var(--ink);
   font: 1.125rem/1.6 var(--text);
+  overflow-wrap: break-word;
 }
 h1,
 h2,
@@ -116,6 +117,27 @@ a:hover {
 :focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 3px;
+}
+
+/* Only shown when reached with the Tab key */
+.skip {
+  position: absolute;
+  top: 0.75rem;
+  left: var(--gutter);
+  z-index: 2;
+  padding: 0.5rem 0.8rem;
+  background: var(--ink);
+  color: var(--page);
+  font-weight: 600;
+}
+.skip:focus {
+  outline: 3px solid var(--page);
+  outline-offset: -6px;
+}
+/* The places that the skip links lead to */
+main:focus,
+article:focus {
+  outline: none;
 }
 
 /* Share, and auto, light or dark */
@@ -146,13 +168,15 @@ a:hover {
   font-size: 1rem;
   line-height: 1.25;
 }
-.tools [role='status'],
+.skip:not(:focus),
+.visually-hidden,
 .theme legend,
 .theme input {
   position: absolute;
   width: 1px;
   height: 1px;
   margin: 0;
+  padding: 0;
   overflow: hidden;
   clip-path: inset(50%);
 }
@@ -175,9 +199,24 @@ a:hover {
   background: var(--on-field);
   color: var(--field);
 }
+/* Not currentColor: the chosen option has the background colour as its text colour. */
 .theme :focus-visible + span {
-  outline: 3px solid currentColor;
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
+}
+.band .theme :focus-visible + span {
+  outline-color: var(--on-field);
+}
+/* Windows high contrast replaces the colours above, so the choice needs its own. */
+@media (forced-colors: active) {
+  .theme :checked + span,
+  .band .theme :checked + span {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
 }
 
 /* Front page */
@@ -232,6 +271,7 @@ a:hover {
 }
 #course-nav a {
   flex: 1;
+  min-width: 0;
   padding: 0.8rem 1rem;
   background: var(--field);
   color: var(--on-field);
@@ -583,6 +623,21 @@ a:hover {
     font-size: 1rem;
   }
   #course-nav a:first-child {
+    padding-left: var(--gutter);
+  }
+}
+/* Very narrow, or zoomed in a lot: the course menu in two rows */
+@media (max-width: 23rem) {
+  html {
+    scroll-padding-top: 6rem;
+  }
+  #course-nav {
+    flex-wrap: wrap;
+  }
+  #course-nav a {
+    flex-basis: 40%;
+  }
+  #course-nav a:nth-child(odd) {
     padding-left: var(--gutter);
   }
 }

@@ -12,12 +12,13 @@
     <script type="module" src="/js/article.js"></script>
   </head>
   <body class="reading">
+    <a class="skip" href="#article">Skip to the lesson</a>
     <header class="band">
       <div class="band-top">
         <a id="back" href="/">All lessons</a>
         <div class="tools">
           <button id="share" type="button" hidden>Share</button>
-          <span id="share-status" role="status"></span>
+          <span id="share-status" class="visually-hidden" role="status"></span>
           <fieldset class="theme">
             <legend>Colours</legend>
             <label><input type="radio" name="theme" value="auto" autocomplete="off" checked /><span>Auto</span></label>
@@ -28,6 +29,7 @@
       </div>
       <h1 id="title">Fetching the article ...</h1>
     </header>
+    <p id="load-status" class="visually-hidden" role="status"></p>
     <div class="layout">
       <nav id="contents" aria-label="On this page" hidden>
         <details>
@@ -36,7 +38,7 @@
         </details>
       </nav>
       <main>
-        <article id="article" class="prose"></article>
+        <article id="article" tabindex="-1" class="prose"></article>
         <nav id="neighbours" aria-label="More lessons" hidden></nav>
         <p class="source"><a id="source" hidden>View this article on GitHub</a></p>
       </main>
