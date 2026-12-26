@@ -10,6 +10,12 @@ A small site, static apart from one function, that lists and shows Lasse's optio
 - Plain ASCII punctuation: normal hyphens, straight quotes. No em dashes, icons or emoticons.
 - If something is unclear, ask instead of guessing.
 
+## Stay in this repository
+
+- Never change anything in another repository unless Lasse explicitly asks for it. This includes the article repositories.
+- Ask before reading another repository, and wait for a yes. A yes to reading is not a yes to changing.
+- Do not search other folders on the computer. If something is not here, ask where it is.
+
 ## How it works
 
 - The README in each article repository is the list. `js/readme.js` reads its tables, and list items that start with a link. Do not add a second list of articles here.
@@ -45,7 +51,7 @@ A small site, static apart from one function, that lists and shows Lasse's optio
 - Tested in Chrome with local copies of the repositories: every listed article opens, and links between them work.
 - Live at https://fed-sidequests.vercel.app, deployed from this repository. The lists, articles from each course and `check.html` were checked there on 26 December 2026.
 - The short addresses, old links and the tags for the sharing cards were checked on the live site on 26 December 2026. How the cards look in Messages, Discord, Teams and Facebook has not been checked.
-- Accessibility was tested on 26 December 2026 with our own browser scripts, not with a screen reader or in Windows high contrast. Known gap in the articles: `postman-node.png` and `node-express.png` in `fed2-js2-shorts` have no description.
+- Accessibility was tested on 26 December 2026 with our own browser scripts, not with a screen reader or in Windows high contrast.
 - There are no automated tests in this repository.
 
 ## Undecided - ask Lasse first
