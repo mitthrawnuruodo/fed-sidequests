@@ -1,11 +1,11 @@
-# Extra lessons - notes for Claude Code
+# Sidequests - notes for Claude Code
 
-A static site that lists and shows Lasse's optional articles for Noroff front-end students. The articles live in three other GitHub repositories. This repository only holds the frontend. See `README.md` for the file overview, local running and hosting.
+A small site, static apart from one function, that lists and shows Lasse's optional articles for Noroff front-end students. The articles live in three other GitHub repositories. This repository only holds the frontend. See `README.md` for the file overview, local running and hosting.
 
 ## Rules for the code
 
 - Vanilla JavaScript (ES modules), HTML and CSS. No JS frameworks.
-- No build step and no runtime package manager. Third-party code is copied into `vendor/`; do not edit it by hand.
+- No build step and no runtime package manager. `package.json` only tells Vercel that the function uses ES modules; it has no dependencies. Third-party code is copied into `vendor/`; do not edit it by hand.
 - British English in text and comments.
 - Plain ASCII punctuation: normal hyphens, straight quotes. No em dashes, icons or emoticons.
 - If something is unclear, ask instead of guessing.
@@ -17,11 +17,19 @@ A static site that lists and shows Lasse's optional articles for Noroff front-en
 - An article that is not in the README is not listed. This is deliberate: it lets drafts be pushed.
 - Course order is Portfolio 1, JavaScript 1, JavaScript 2, Portfolio 2, set by the order in `js/config.js`.
 - Portfolio 1 and 2 are separate courses sharing one repository. `skip` in the config leaves out the other course's heading. Anything else in that README shows in both.
-- Pages are ordinary page loads, such as `article.html?course=js1&path=Module-4/events.md`. There is no client-side router, so `#heading` links work as usual.
+- Articles have short addresses, such as `/js1/Module-4/events`. The rewrites in `vercel.json` send them to `api/lesson.js`, which sends `lesson.html` with the title, summary and sharing card filled in. Link previews need that, since they do not run JavaScript. The browser still fetches and shows the lesson.
+- The first links to this site began with `/article.html?course=...`. They still work and are swapped for the short ones. Do not add a file called `article.html`, or it would be sent instead of the function's answer.
+- Local servers do not have the rewrites, so an address with a port number gets the long form, `/lesson.html?course=js1&path=Module-4/events.md`. Both are made and read in `js/github.js`.
+- Pages are ordinary page loads. There is no client-side router, so `#heading` links work as usual.
+- Colours follow the device unless the visitor picks Light or Dark. `js/theme.js` keeps the choice in localStorage and sets `data-theme`, which only changes `color-scheme`.
 - Links that leave the site open in a new tab, through `openInNewTab()` in `js/dom.js`. Links between articles stay in the same tab.
 
 ## Take care with
 
+- `js/config.js`, `js/github.js` and `js/readme.js` also run in the function, so nothing in them may use `document` or `location` while loading.
+- The function fills in `<title>` and the description in `lesson.html`. Keep each of them on one line.
+- `index.html` has the site's full address in its sharing tags. Change it there if the site moves.
+- Addresses in `lesson.html` must start with `/`, since the page is shown several folders deep.
 - `rawUrl()` in `js/github.js` refuses paths that leave the course repository. Keep that check, or a crafted link could show someone else's file on this site.
 - All Markdown goes through DOMPurify in `js/markdown.js` before it reaches the page.
 - `slugify()` follows GitHub's heading rules, so the same links work on GitHub and here.
@@ -33,10 +41,10 @@ A static site that lists and shows Lasse's optional articles for Noroff front-en
 
 - Tested in Chrome with local copies of the repositories: every listed article opens, and links between them work.
 - Live at https://fed-sidequests.vercel.app, deployed from this repository. The lists, articles from each course and `check.html` were checked there on 26 December 2026.
+- The short addresses, `api/lesson.js` and the sharing cards were tested locally with a stand-in for Vercel, but not on Vercel yet.
 - There are no automated tests in this repository.
 
 ## Undecided - ask Lasse first
 
-- The name "Extra lessons" is a suggestion.
 - Code blocks have no copy button, because the JavaScript 1 README asks students to type the code. Lasse has not confirmed this choice.
 - Search covers titles, summaries and lesson numbers, not article text.

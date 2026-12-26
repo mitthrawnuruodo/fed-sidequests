@@ -1,0 +1,9 @@
+{
+  "functions": {
+    "api/lesson.js": { "includeFiles": "lesson.html" }
+  },
+  "rewrites": [
+    { "source": "/article.html", "destination": "/api/lesson" },
+    { "source": "/((?!api/|cards/|css/|js/|vendor/).+/.+)", "destination": "/api/lesson" }
+  ]
+}

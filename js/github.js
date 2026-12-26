@@ -19,8 +19,8 @@ export function rawUrl(course, path) {
 }
 
 /** Fetch a text file. GitHub lets browsers cache these for five minutes. */
-export async function fetchText(course, path) {
-  const response = await fetch(rawUrl(course, path));
+export async function fetchText(course, path, options) {
+  const response = await fetch(rawUrl(course, path), options);
   if (!response.ok) {
     const error = new Error(`GitHub answered ${response.status} for ${path}.`);
     error.status = response.status;
@@ -69,7 +69,33 @@ export function resolveLink(course, fromPath, href) {
   return { kind: 'file', path };
 }
 
+/** A short address, such as /js1/Module-4/events. Needs the rewrites in vercel.json. */
+export function shortUrl(course, path) {
+  const parts = path.replace(/\.md$/, '').split('/');
+  return `/${[course.id, ...parts].map(encodeURIComponent).join('/')}`;
+}
+
+/** Local servers have no rewrites, and an address with a port number means a local server. */
 export function articleUrl(course, path, hash = '') {
+  if (location.port === '') return shortUrl(course, path) + hash;
   const params = new URLSearchParams({ course: course.id, path });
-  return `article.html?${params.toString().replaceAll('%2F', '/')}${hash}`;
+  return `/lesson.html?${params.toString().replaceAll('%2F', '/')}${hash}`;
+}
+
+/**
+ * The opposite of articleUrl(). Reads both kinds of address, and the first links to this
+ * site, which began with /article.html.
+ */
+export function readArticleUrl({ pathname, search }) {
+  if (pathname === '/lesson.html' || pathname === '/article.html') {
+    const params = new URLSearchParams(search);
+    return { courseId: params.get('course'), path: params.get('path') ?? '' };
+  }
+  try {
+    const [courseId, ...parts] = pathname.slice(1).split('/').map(decodeURIComponent);
+    const path = parts.join('/');
+    return { courseId, path: /\.md$/i.test(path) ? path : `${path}.md` };
+  } catch {
+    return { courseId: null, path: '' }; // A broken % code in the address.
+  }
 }

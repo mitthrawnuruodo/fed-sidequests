@@ -10,8 +10,8 @@ import { fetchText, resolveLink } from './github.js';
  *
  * Headings without any articles below them are left out.
  */
-export async function loadCourse(course) {
-  return parseReadme(course, await fetchText(course, 'README.md'));
+export async function loadCourse(course, options) {
+  return parseReadme(course, await fetchText(course, 'README.md', options));
 }
 
 export function parseReadme(course, markdown) {
@@ -43,6 +43,13 @@ export function linkedPaths(course, markdown) {
     if (target.kind === 'article') paths.add(target.path);
   });
   return paths;
+}
+
+/** A line of Markdown as plain text, for places that cannot show formatting. */
+export function plainText(markdown) {
+  const read = (tokens) =>
+    tokens.map((token) => (token.tokens ? read(token.tokens) : (token.text ?? ''))).join('');
+  return read(marked.Lexer.lexInline(markdown)).trim();
 }
 
 function fromRow([title, covers, summary]) {

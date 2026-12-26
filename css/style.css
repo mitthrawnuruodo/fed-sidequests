@@ -71,6 +71,14 @@
   --on-field: #ffffff;
 }
 
+/* Set by js/theme.js. Without a choice, the device decides. */
+[data-theme='light'] {
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -107,12 +115,75 @@ a:hover {
   outline-offset: 3px;
 }
 
+/* Share, and auto, light or dark */
+.tools {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: 0.75rem;
+}
+#share {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: 1rem/1.25 var(--text);
+  cursor: pointer;
+}
+#share:hover {
+  text-decoration: underline;
+}
+.theme {
+  display: flex;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid currentColor;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+.tools [role='status'],
+.theme legend,
+.theme input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.theme label {
+  position: relative;
+}
+.theme span {
+  display: block;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+}
+.theme span:hover {
+  text-decoration: underline;
+}
+.theme :checked + span {
+  background: var(--ink);
+  color: var(--page);
+}
+.band .theme :checked + span {
+  background: var(--on-field);
+  color: var(--field);
+}
+.theme :focus-visible + span {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
 /* Front page */
 .intro {
-  padding: clamp(2.5rem, 7vw, 5.5rem) var(--gutter) 2rem;
+  position: relative;
+  padding: clamp(4.5rem, 7vw, 5.5rem) var(--gutter) 2rem;
 }
 .intro h1 {
-  margin: 0 0 1rem;
+  margin: 0 0 clamp(1.1rem, 2.2vw, 1.75rem);
   font-size: clamp(3.25rem, 11vw, 8.5rem);
   font-weight: 700;
   line-height: 0.9;
@@ -124,12 +195,17 @@ a:hover {
   font-size: 1.25rem;
   line-height: 1.45;
 }
-.intro label {
+.intro .tools {
+  position: absolute;
+  top: 1.25rem;
+  right: var(--gutter);
+}
+.intro form label {
   display: block;
   margin-bottom: 0.35rem;
   font-weight: 600;
 }
-.intro input {
+.intro form input {
   width: min(100%, 34rem);
   padding: 0.65rem 0.8rem;
   border: 2px solid var(--ink);
@@ -251,6 +327,13 @@ a:hover {
   padding: 1.25rem var(--gutter) clamp(2rem, 5vw, 3.5rem);
   background: var(--field);
   color: var(--on-field);
+}
+.band-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
 }
 .band h1 {
   max-width: 18em;

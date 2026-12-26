@@ -1,12 +1,12 @@
 import { findCourse } from './config.js';
 import { el, openInNewTab } from './dom.js';
-import { articleUrl, fetchText, pageUrl } from './github.js';
+import { articleUrl, fetchText, pageUrl, readArticleUrl } from './github.js';
 import { renderArticle } from './markdown.js';
 import { loadCourse } from './readme.js';
+import { setUpSharing } from './share.js';
 
-const params = new URLSearchParams(location.search);
-const course = findCourse(params.get('course'));
-const path = params.get('path') ?? '';
+const { courseId, path } = readArticleUrl(location);
+const course = findCourse(courseId);
 
 const heading = document.querySelector('#title');
 const body = document.querySelector('#article');
@@ -16,7 +16,7 @@ if (!course || !/\.md$/i.test(path)) {
 } else {
   document.body.dataset.course = course.id;
   const back = document.querySelector('#back');
-  back.href = `index.html#${course.id}`;
+  back.href = `/#${course.id}`;
   back.textContent = `All ${course.label} lessons`;
 
   const source = document.querySelector('#source');
@@ -26,6 +26,9 @@ if (!course || !/\.md$/i.test(path)) {
 
   try {
     showArticle(await fetchText(course, path));
+    // Swap an old, long address for the short one, so that is what gets copied.
+    history.replaceState(history.state, '', articleUrl(course, path, location.hash));
+    setUpSharing(heading.textContent, articleUrl(course, path));
     showNeighbours().catch(console.error);
   } catch (error) {
     console.error(error);

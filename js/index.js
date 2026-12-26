@@ -3,6 +3,9 @@ import { el, openInNewTab } from './dom.js';
 import { articleUrl, pageUrl } from './github.js';
 import { renderInline } from './markdown.js';
 import { loadCourse } from './readme.js';
+import { setUpSharing } from './share.js';
+
+setUpSharing('Sidequests', '/');
 
 const main = document.querySelector('#courses');
 const nav = document.querySelector('#course-nav');

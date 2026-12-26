@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- The source of the sharing cards. Open card.html?course=js1, or without a course for
+     the front page, and save a picture of the 1200 x 630 card. See README.md. -->
+<html lang="en-GB" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sharing card</title>
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--field);
+        color: var(--on-field);
+        font-family: var(--display);
+      }
+      body:not([data-course]) {
+        background: var(--page);
+        color: var(--ink);
+      }
+      #name {
+        padding: 56px 64px 0;
+        font-size: 48px;
+        font-weight: 600;
+        line-height: 1;
+      }
+      #title {
+        margin: auto 64px 56px 58px;
+        font-size: 184px;
+        font-weight: 700;
+        line-height: 0.9;
+        letter-spacing: -0.045em;
+        white-space: nowrap;
+      }
+      body:not([data-course]) #title {
+        font-size: 224px;
+      }
+      #bands {
+        display: flex;
+        height: 72px;
+      }
+      body:not([data-course]) #bands {
+        height: 200px;
+      }
+      #bands div {
+        flex: 1;
+        background: var(--field);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="name"></div>
+    <div id="title">Sidequests</div>
+    <div id="bands"></div>
+    <script type="module">
+      import { courses, findCourse } from '../js/config.js';
+      import { el } from '../js/dom.js';
+
+      const course = findCourse(new URLSearchParams(location.search).get('course'));
+      if (course) {
+        document.body.dataset.course = course.id;
+        document.querySelector('#name').textContent = 'Sidequests';
+        document.querySelector('#title').textContent = course.label;
+      }
+      document
+        .querySelector('#bands')
+        .append(...courses.map(({ id }) => el('div', { dataset: { course: id } })));
+    </script>
+  </body>
+</html>

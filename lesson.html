@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sidequests</title>
+    <meta name="description" content="Optional reading for front-end students at Noroff." />
+    <!-- Addresses start with / because this page is also shown at /js1/Module-1/some-lesson. -->
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/theme.js"></script>
+    <script type="module" src="/js/article.js"></script>
+  </head>
+  <body class="reading">
+    <header class="band">
+      <div class="band-top">
+        <a id="back" href="/">All lessons</a>
+        <div class="tools">
+          <button id="share" type="button" hidden>Share</button>
+          <span id="share-status" role="status"></span>
+          <fieldset class="theme">
+            <legend>Colours</legend>
+            <label><input type="radio" name="theme" value="auto" autocomplete="off" checked /><span>Auto</span></label>
+            <label><input type="radio" name="theme" value="light" autocomplete="off" /><span>Light</span></label>
+            <label><input type="radio" name="theme" value="dark" autocomplete="off" /><span>Dark</span></label>
+          </fieldset>
+        </div>
+      </div>
+      <h1 id="title">Fetching the article ...</h1>
+    </header>
+    <div class="layout">
+      <nav id="contents" aria-label="On this page" hidden>
+        <details>
+          <summary>On this page</summary>
+          <ol></ol>
+        </details>
+      </nav>
+      <main>
+        <article id="article" class="prose"></article>
+        <nav id="neighbours" aria-label="More lessons" hidden></nav>
+        <p class="source"><a id="source" hidden>View this article on GitHub</a></p>
+      </main>
+    </div>
+  </body>
+</html>

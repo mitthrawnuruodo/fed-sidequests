@@ -3,15 +3,36 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Extra lessons</title>
-    <meta name="description" content="Optional extra lessons for front-end students at Noroff: JavaScript 1, JavaScript 2 and Portfolio." />
+    <title>Sidequests</title>
+    <meta name="description" content="Optional reading for front-end students at Noroff: JavaScript 1, JavaScript 2 and Portfolio." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sidequests" />
+    <meta property="og:title" content="Sidequests" />
+    <meta property="og:description" content="Optional reading for front-end students at Noroff: JavaScript 1, JavaScript 2 and Portfolio." />
+    <meta property="og:url" content="https://fed-sidequests.vercel.app/" />
+    <meta property="og:image" content="https://fed-sidequests.vercel.app/cards/home.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sidequests" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="favicon.svg" />
     <link rel="stylesheet" href="css/style.css" />
+    <script src="js/theme.js"></script>
     <script type="module" src="js/index.js"></script>
   </head>
   <body class="home">
     <header class="intro">
-      <h1>Extra lessons</h1>
+      <div class="tools">
+        <button id="share" type="button" hidden>Share</button>
+        <span id="share-status" role="status"></span>
+        <fieldset class="theme">
+          <legend>Colours</legend>
+          <label><input type="radio" name="theme" value="auto" autocomplete="off" checked /><span>Auto</span></label>
+          <label><input type="radio" name="theme" value="light" autocomplete="off" /><span>Light</span></label>
+          <label><input type="radio" name="theme" value="dark" autocomplete="off" /><span>Dark</span></label>
+        </fieldset>
+      </div>
+      <h1>Sidequests</h1>
       <p>
         Optional reading for JavaScript and Portfolio students at Noroff. The same ground as your
         regular lessons, by a different road.
